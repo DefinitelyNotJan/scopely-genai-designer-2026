@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Generative AI Designer · Scopely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #f5f4f1;
+    --bg-2: #ecebe6;
+    --ink: #141019;
+    --ink-dim: rgba(20,16,25,0.62);
+    --ink-mute: rgba(20,16,25,0.4);
+    --line: rgba(20,16,25,0.14);
+    --accent: #7c3aed;         /* Scopely-family violet accent */
+    --accent-ink: #ffffff;
+    --accent-bright: #b79bff;  /* violet for text on dark */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+#field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.wrap { position: relative; z-index: 2; }
+
+/* Their real logo (Scopely PNG, used as-is) */
+.logo { display: block; width: auto; height: 24px; }
+nav .logo { height: 24px; }
+.forwho .logo { height: 30px; }
+footer .logo { height: 22px; opacity: 0.85; }
+
+/* Nav */
+nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 40px;
+    background: linear-gradient(to bottom, var(--bg) 40%, rgba(245,244,241,0));
+}
+.nav-l { display: flex; align-items: center; gap: 15px; }
+.nav-l .x { font-family: 'Archivo'; font-weight: 800; font-size: 15px; color: var(--ink-mute); }
+.nav-l .who { font-family: 'Archivo'; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.nav-r { display: flex; gap: 28px; }
+.nav-r a { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); text-decoration: none; transition: color .25s; }
+.nav-r a:hover { color: var(--ink); }
+@media (max-width: 720px){ .nav-r { display: none; } nav { padding: 18px 22px; } }
+
+/* Sections */
+section { padding: 0 40px; max-width: 1180px; margin: 0 auto; }
+@media (max-width: 720px){ section { padding: 0 22px; } }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Hero */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 30px;
+}
+.eyebrow::before { content:''; width: 40px; height: 2px; background: var(--ink); }
+.eyebrow .pill {
+    background: var(--accent); color: var(--accent-ink);
+    padding: 4px 10px; border-radius: 4px; letter-spacing: 0.08em;
+}
+.hero h1 {
+    font-family: 'Archivo'; font-weight: 900;
+    font-size: clamp(52px, 11vw, 168px); line-height: 0.86; letter-spacing: -0.04em;
+    text-transform: uppercase; margin-bottom: 34px;
+}
+.hero h1 .stroke { -webkit-text-stroke: 2px var(--ink); color: transparent; }
+.hero h1 em { font-style: normal; color: var(--accent); -webkit-text-stroke: 0; }
+.hero .lede { font-size: clamp(16px, 2vw, 20px); max-width: 640px; line-height: 1.6; color: var(--ink-dim); }
+.hero .lede b { color: var(--ink); font-weight: 600; }
+.hero .forwho {
+    margin-top: 40px; display: flex; align-items: center; gap: 16px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute);
+}
+
+/* Marquee strip */
+.strip {
+    margin-top: 90px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    overflow: hidden; white-space: nowrap; padding: 16px 0;
+}
+.strip .track { display: inline-block; animation: slide 26s linear infinite; }
+.strip span { font-family: 'Archivo'; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: -0.01em; padding: 0 24px; }
+.strip span.dot { color: var(--accent); -webkit-text-stroke: 1px var(--ink); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Block */
+.block { padding: 130px 0 0; }
+.tag-row { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.tag-row .n { font-family: 'Archivo'; font-weight: 800; font-size: 13px; color: var(--accent-ink); background: var(--accent); border-radius: 5px; padding: 3px 9px; }
+.tag-row .t { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim); }
+.block h2 { font-family: 'Archivo'; font-weight: 800; font-size: clamp(30px, 4.4vw, 58px); line-height: 1.02; letter-spacing: -0.03em; max-width: 15ch; margin-bottom: 22px; }
+.block h2 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.block p { font-size: 16.5px; line-height: 1.75; color: var(--ink-dim); max-width: 640px; }
+.block p b { color: var(--ink); font-weight: 600; }
+
+/* Experience grid */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 130px; border: 2px solid var(--ink); background: var(--ink); }
+@media (max-width: 720px){ .grid { grid-template-columns: 1fr; } }
+.cell { background: var(--bg); padding: 34px 30px; min-height: 210px; display: flex; flex-direction: column; }
+.cell .yr { font-family: 'Archivo'; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; color: var(--ink-mute); margin-bottom: 8px; }
+.cell .co { font-family: 'Archivo'; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 12px; }
+.cell .ds { font-size: 14.5px; line-height: 1.65; color: var(--ink-dim); }
+.cell .ds b { color: var(--ink); font-weight: 600; }
+.cell.accent { background: var(--ink); color: var(--bg); }
+.cell.accent .yr { color: rgba(245,244,241,0.5); }
+.cell.accent .co { color: var(--accent-bright); }
+.cell.accent .ds { color: rgba(245,244,241,0.74); }
+.cell.accent .ds b { color: #fff; }
+
+/* honest note */
+.note { margin-top: 100px; border-left: 3px solid var(--accent); padding: 6px 0 6px 26px; max-width: 660px; }
+.note .h { font-family: 'Archivo'; font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+.note p { font-size: 15px; line-height: 1.7; color: var(--ink-dim); }
+.note p b { color: var(--ink); font-weight: 600; }
+
+/* CTA */
+.cta { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 130px; padding-bottom: 90px; }
+.cta h2 { font-family: 'Archivo'; font-weight: 900; font-size: clamp(46px, 9vw, 132px); line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase; margin-bottom: 34px; }
+.cta h2 em { font-style: normal; color: var(--accent); }
+.cta .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { font-family: 'Archivo'; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; padding: 17px 34px; border-radius: 7px; transition: transform .25s, box-shadow .25s, background .25s; }
+.btn-p { background: var(--ink); color: var(--bg); }
+.btn-p:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.btn-s { border: 2px solid var(--ink); color: var(--ink); }
+.btn-s:hover { background: var(--ink); color: var(--bg); transform: translateY(-2px); }
+
+footer { padding: 40px; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--ink); margin-top: 40px; }
+footer .c { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); }
+@media (max-width: 720px){ footer { padding: 28px 22px; flex-direction: column; gap: 16px; align-items: flex-start; } }
+</style>
+</head>
+<body>
+
+<canvas id="field"></canvas>
+
+<div class="wrap">
+<nav>
+    <div class="nav-l">
+        <span class="who">Jan Lönnqvist</span>
+        <span class="x">×</span>
+        <img class="logo" src="scopely-logo.png" alt="Scopely">
+    </div>
+    <div class="nav-r">
+        <a href="#fit">The Role</a>
+        <a href="#exp">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="reveal">
+        <div class="eyebrow">Application <span class="pill">Senior · Generative AI Designer</span></div>
+        <h1>Craft that<br><span class="stroke">has to</span> <em>convert</em></h1>
+        <p class="lede">I'm a graphic designer with ten years of high-volume production for brands like IKEA, Rituals, HelloFresh and GLS. Layout, key visuals, compositing and retouching in Photoshop, fast and on brand. <b>AI is already part of how I work</b>: prompt iteration, paintovers, cleanup, so more of the time goes to the craft. With a partner in AI safety, I stay close to where the tools are heading.</p>
+        <div class="forwho">For <img class="logo" src="scopely-logo.png" alt="Scopely"></div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip reveal">
+    <div class="track">
+        <span>Production Art</span><span class="dot">◆</span><span>Key Visuals</span><span class="dot">◆</span><span>Compositing</span><span class="dot">◆</span><span>AI Pipeline</span><span class="dot">◆</span><span>UA · ASO</span><span class="dot">◆</span><span>Fast Iteration</span><span class="dot">◆</span><span>Production Art</span><span class="dot">◆</span><span>Key Visuals</span><span class="dot">◆</span><span>Compositing</span><span class="dot">◆</span><span>AI Pipeline</span><span class="dot">◆</span><span>UA · ASO</span><span class="dot">◆</span><span>Fast Iteration</span><span class="dot">◆</span>
+    </div>
+</div>
+
+<!-- FIT -->
+<section id="fit" class="block reveal">
+    <div class="tag-row"><span class="n">01</span><span class="t">The Role</span></div>
+    <h2>One key visual, <em>every placement</em>.</h2>
+    <p>Flamed's brief is marketing assets for mobile games at pace: <b>UA ads, ASO and store assets, social, and the performance variations that follow the KPIs</b>. That is versioning and production work I have done for years, now with an AI pipeline on top. I build the key visual and the template system, then turn out the variants fast without the brand slipping.</p>
+</section>
+
+<!-- EXPERIENCE GRID -->
+<section id="exp" class="block reveal">
+    <div class="tag-row"><span class="n">02</span><span class="t">Track Record</span></div>
+    <h2>Built for <em>volume</em>.</h2>
+    <div class="grid">
+        <div class="cell accent">
+            <div class="yr">2024–2026</div>
+            <div class="co">GLS Group</div>
+            <div class="ds">Group Graphic Designer. Marketing and campaign visuals held to one brand across a pan-European group. <b>High volume, tight guidelines</b>, the pace a performance calendar needs.</div>
+        </div>
+        <div class="cell">
+            <div class="yr">Feb–Aug 2024 · Freelance</div>
+            <div class="co">Senior, on contract</div>
+            <div class="ds">One key visual, rebuilt into <b>web, social, email and signage, fast</b>. The make-the-variants-now half of this role, already my day job.</div>
+        </div>
+        <div class="cell">
+            <div class="yr">Sep 2022–Feb 2024</div>
+            <div class="co">Rituals</div>
+            <div class="ds">Visual Specialist. Campaign and product key visuals <b>versioned across markets and store formats</b>, composited and retouched to look sharp everywhere.</div>
+        </div>
+        <div class="cell">
+            <div class="yr">2022 · Benelux &amp; France</div>
+            <div class="co">HelloFresh</div>
+            <div class="ds">Design and production. <b>One system, many versions</b>, week after week, on deadline. Format thinking under real KPIs of its own.</div>
+        </div>
+    </div>
+</section>
+
+<!-- HONEST NOTE -->
+<section class="block reveal">
+    <div class="note">
+        <div class="h">Straight with you</div>
+        <p>My core is <b>static: layout, compositing, retouching and the AI pipeline</b>. Heavy motion work in After Effects and Premiere I handle at template and storyboard level rather than as a full motion lead, and I have not shipped mobile-game art specifically. Everything else this asks for, the production speed, the Photoshop craft, the AI workflow, I bring on day one.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="cta reveal">
+    <h2>Let's <em>ship</em>.</h2>
+    <div class="btns">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-p">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-s">Get in Touch</a>
+    </div>
+</section>
+
+<footer>
+    <img class="logo" src="scopely-logo.png" alt="Scopely">
+    <span class="c">Application · Barcelona · Hybrid · Senior</span>
+</footer>
+</div>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Ambient particle network (generic, not their logo)
+const cv = document.getElementById('field');
+const cx = cv.getContext('2d');
+let W, H, pts;
+const INK = 'rgba(20,16,25,';
+function init() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    const n = Math.min(70, Math.floor(W * H / 26000));
+    pts = Array.from({ length: n }, (_, i) => ({
+        x: (i * 9301 % W),
+        y: (i * 49297 % H),
+        vx: (((i * 233) % 100) / 100 - 0.5) * 0.35,
+        vy: (((i * 977) % 100) / 100 - 0.5) * 0.35,
+        spark: i % 7 === 0,
+    }));
+}
+function frame() {
+    cx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+            const a = pts[i], b = pts[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 20000) {
+                const o = (1 - d2 / 20000) * 0.16;
+                cx.strokeStyle = INK + o + ')';
+                cx.lineWidth = 1;
+                cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+            }
+        }
+    }
+    for (const p of pts) {
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.spark ? 3 : 1.5, 0, Math.PI * 2);
+        cx.fillStyle = p.spark ? '#7c3aed' : INK + '0.34)';
+        cx.fill();
+    }
+    requestAnimationFrame(frame);
+}
+init(); frame();
+addEventListener('resize', init);
+</script>
+</body>
+</html>
